@@ -247,6 +247,10 @@ h2 {
 .soon h2 { margin: 0; }
 .soon p { margin: 0; color: var(--muted); max-width: 34em; }
 
+.watch { display: flex; gap: 8px; margin-top: 16px; max-width: 360px; }
+.watch input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line);
+  background: var(--bg); color: var(--text); font: 800 22px/1 var(--display); letter-spacing: 3px; text-transform: uppercase; }
+.watch button { padding: 12px 20px; border: 0; border-radius: 14px; background: var(--pink); color: #fff; font: 800 20px/1 var(--display); cursor: pointer; }
 .again { text-align: center; padding: 96px 0 40px; }
 .again .cta { align-items: center; }
 
@@ -375,9 +379,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <section aria-labelledby="soon-title">
   <div class="wrap">
     <div class="soon">
-      <span class="tag"><i></i>Coming soon</span>
+      <span class="tag"><i></i>Live now</span>
       <h2 id="soon-title">Watch matches live</h2>
-      <p>Send a link on WhatsApp and let anyone follow your match ball by ball, even if they're at home.</p>
+      <div>
+        <p>Got a match code from the scorer? Follow every ball as it happens, even if you're at home.</p>
+        <form class="watch" action="live.html" method="get">
+          <input name="m" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Match code" aria-label="Match code" required pattern="[A-Za-z0-9]{6}">
+          <button>Watch</button>
+        </form>
+      </div>
     </div>
   </div>
 </section>
